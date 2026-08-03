@@ -1,0 +1,19 @@
+# Visual Studio / Rider workspace state
+.vs/
+.idea/
+*.suo
+*.user
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+*.swp
+*~
+
+# Reference material, not part of the deployed site.
+# Remove this line if you want it published.
+reference_index.html
