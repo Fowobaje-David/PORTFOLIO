@@ -1,499 +1,424 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charSet="utf-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Fowobaje David · Design Engineer</title>
     <meta name="description"
         content="Fowobaje David is a Design Engineer and Fullstack Engineer at CoralPay and Bitnob, working across UI/UX, design systems, and C#/.NET product engineering." />
+    <link rel="canonical" href="https://fowobaje-david-portfolio.vercel.app/" />
+    <meta name="theme-color" content="#fdfbf4" />
+
+    <!-- Link preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://fowobaje-david-portfolio.vercel.app/" />
+    <meta property="og:title" content="Fowobaje David · Design Engineer" />
+    <meta property="og:description" content="I design the interface, then build it end to end." />
+    <meta property="og:image" content="https://fowobaje-david-portfolio.vercel.app/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fowobaje David, Design Engineer. I design the interface, then build it end to end." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
         rel="stylesheet">
-
     <link rel="stylesheet" href="css/style.css" />
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
-    <!-- Ambient layers: these give the glass something to refract -->
-    <div class="grid-background pointer-events-none"></div>
-    <div class="ambient pointer-events-none" aria-hidden="true">
-        <span class="orb orb-a"></span>
-        <span class="orb orb-b"></span>
-        <span class="orb orb-c"></span>
-    </div>
-    <div class="cursor-glow" aria-hidden="true"></div>
-    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <!-- Icons used on the page (Lucide outlines, plus GitHub and LinkedIn marks) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+            <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7" /></symbol>
+            <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7M12 19V5" /></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+            <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+            <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z" /></symbol>
+            <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" /></symbol>
+        </defs>
+    </svg>
 
-    <!-- Preloader Animation -->
-    <div class="preloader">
-        <div class="preloader-bars">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-        <h1 class="preloader-text">
-            <span>D</span><span>e</span><span>s</span><span>i</span><span>g</span><span>n</span><span>e</span><span>r</span><span>.</span><span>
-            </span><span>E</span><span>n</span><span>g</span><span>i</span><span>n</span><span>e</span><span>e</span><span>r</span><span>.</span><span>
-            </span><span>B</span><span>u</span><span>i</span><span>l</span><span>d</span><span>e</span><span>r</span>
-        </h1>
-    </div>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-    <!-- Floating glass nav -->
-    <nav class="floating-nav" aria-label="Primary">
-        <a href="#hero" class="nav-brand">FD</a>
-        <div class="nav-links">
+    <header class="site-nav">
+        <nav class="nav-inner" aria-label="Primary">
+            <a href="#main" class="nav-brand" aria-label="Fowobaje David, back to top"><span class="full">Fowobaje David</span><span class="short">FD</span></a>
+            <a href="#work" class="nav-link">Work</a>
             <a href="#about" class="nav-link">About</a>
-            <a href="#projects" class="nav-link">Work</a>
             <a href="#contact" class="nav-link">Contact</a>
-        </div>
-        <button class="nav-ifa cmd-button" data-ifa-open aria-label="Ask IFÁ">
-            <span class="ifa-spark" aria-hidden="true"></span>
-            <span>Ask IFÁ</span>
-        </button>
-    </nav>
+            <button type="button" class="btn btn-small" data-ifa-open aria-haspopup="dialog"><span><span
+                        class="nav-ask">Ask </span>IFÁ</span></button>
+        </nav>
+    </header>
 
-    <main class="main-container">
+    <main id="main" tabindex="-1">
 
-        <!-- Hero Section -->
-        <section id="hero" class="section hero-section">
-            <div class="container hero-container">
-                <div class="hero-header">
-                    <span class="designer-name">Fowobaje David</span>
-                    <span class="designer-role">Design Engineer</span>
-                </div>
-
-                <div class="hero-content scroll-fade">
-                    <h1 class="hero-title">
-                        Designing and building <br class="mobile-break" />for complex <br />
-                        <span class="skew-wrap">
-                            <span class="skew-inner"><span class="skew-text" id="rotating-word">technical</span></span>
-                        </span> <br class="mobile-break" />problems.
-                    </h1>
-
-                    <div class="hero-bottom-row">
-                        <div class="hero-description">
-                            <p>Design Engineer &amp; Fullstack Engineer. I design the interface, then build it end to
-                                end, mostly in <strong>C#</strong>.</p>
-                            <p>Currently at <a href="https://coralpay.com" target="_blank" rel="noopener">CoralPay</a>
+        <!-- Hero -->
+        <section class="section hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <p class="hero-role">Fowobaje David · Design Engineer</p>
+                        <h1 class="hero-title">I design the interface, then <em>build it end to end.</em></h1>
+                        <div class="hero-description prose">
+                            <p>Design Engineer &amp; Fullstack Engineer, building mostly in <strong>C#</strong>. Currently at
+                                <a href="https://coralpay.com" target="_blank" rel="noopener">CoralPay</a>
                                 &amp; <a href="https://bitnob.com" target="_blank" rel="noopener">Bitnob</a>.</p>
                         </div>
 
-                        <div class="hero-links">
-                            <a href="https://medium.com/@fowobajedavid6" target="_blank" rel="noopener"
-                                class="link-item">
-                                <i data-lucide="book-open"></i><span>Blog</span><i data-lucide="arrow-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                            <a href="https://github.com/Fowobaje-David" target="_blank" rel="noopener" class="link-item">
-                                <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z"/>
-                                </svg><span>Github</span><i data-lucide="arrow-right" class="icon-arrow"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/fowobaje-david/" target="_blank" rel="noopener"
-                                class="link-item">
-                                <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
-                                </svg><span>LinkedIn</span><i data-lucide="arrow-right" class="icon-arrow"></i>
-                            </a>
-                            <a href="mailto:fowobajedavid6@gmail.com" class="link-item">
-                                <i data-lucide="mail"></i><span>Email</span><i data-lucide="arrow-right"
-                                    class="icon-arrow"></i>
-                            </a>
+                        <div class="hero-actions">
+                            <a href="mailto:fowobajedavid6@gmail.com" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>Email me</a>
+                            <a href="#work" class="btn">See my work</a>
                         </div>
+                        <div class="hero-links">
+                            <a href="https://github.com/Fowobaje-David" target="_blank" rel="noopener" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a>
+                            <a href="https://www.linkedin.com/in/fowobaje-david/" target="_blank" rel="noopener" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+                            <a href="https://medium.com/@fowobajedavid6" target="_blank" rel="noopener" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-book" /></svg>Blog</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-work">
+                        <a href="#naza" class="hero-flyer"><img src="images/naza-exco-flyer-thumb.webp" width="560" height="700"
+                                alt="Flyer introducing David as Graphics Head of Naza Agape Foundation" /><span>Brand design</span></a>
+                        <a href="#moradious"><img src="images/moradious.webp" width="1280" height="800"
+                                alt="Moradious Academy home page" /><span>Client platform</span></a>
+                        <a href="#pinowo"><img src="images/pinowo.webp" width="1280" height="800"
+                                alt="Pínówó home page" /><span>C# product</span></a>
                     </div>
                 </div>
 
-                <div class="hero-footer scroll-fade">
-                    <div class="stats">
-                        <div class="stat-item">
-                            <span class="stat-label">Experience</span>
-                            <span class="stat-value">3+ Years</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Projects</span>
-                            <span class="stat-value">30+ Shipped</span>
-                        </div>
-                        <div class="stat-item hide-sm">
-                            <span class="stat-label">Focus</span>
-                            <span class="stat-value">Design × C#</span>
-                        </div>
+                <dl class="stats">
+                    <div>
+                        <dt>Experience</dt>
+                        <dd>3+ Years</dd>
                     </div>
-                    <button class="cmd-button" data-ifa-open>
-                        <kbd>⌘K</kbd>
-                        <span>Ask IFÁ</span>
-                    </button>
-                </div>
+                    <div>
+                        <dt>Projects</dt>
+                        <dd>30+ Shipped</dd>
+                    </div>
+                    <div>
+                        <dt>Focus</dt>
+                        <dd>Design × C#</dd>
+                    </div>
+                </dl>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="container scroll-fade">
+        <!-- Work -->
+        <section id="work" class="section work" aria-labelledby="work-title">
+            <div class="container">
                 <div class="section-header">
-                    <h2 class="section-title">About</h2>
+                    <h2 class="section-title" id="work-title">Selected Works</h2>
+                </div>
+
+                <article class="feature" id="moradious">
+                    <div class="shot">
+                        <img src="images/moradious.webp" width="1280" height="800"
+                            alt="Moradious Academy home page: the academy crest beside the headline Empowering Excellence Through Quality Online Education, with buttons to enroll a child or teach" />
+                    </div>
+                    <div>
+                        <h3>Moradious Academy</h3>
+                        <p class="project-tagline">Client work · design and build</p>
+                        <p class="project-summary">Online tutoring platform, built with React and TypeScript.</p>
+                        <dl class="case">
+                            <div>
+                                <dt>Problem</dt>
+                                <dd>One academy serves very different people: parents enrolling a child, learners picking up
+                                    music or a tech skill, and teachers applying to join. Each needs a clear way in.</dd>
+                            </div>
+                            <div>
+                                <dt>My role</dt>
+                                <dd>Design and build for a real client. I'm also the UI/UX tutor listed on it.</dd>
+                            </div>
+                            <div>
+                                <dt>Result</dt>
+                                <dd>Shipped and live, with separate pages for tutoring, music, tech skills, group classes and
+                                    past questions.</dd>
+                            </div>
+                        </dl>
+                        <div class="project-links">
+                            <a href="https://www.moradiousedu.com.ng" target="_blank" rel="noopener" class="text-link" aria-label="Visit the Moradious Academy site">Visit the site<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="feature" id="pinowo">
+                    <div class="shot">
+                        <img src="images/pinowo.webp" width="1280" height="800" loading="lazy"
+                            alt="Pínówó home page: the headline Split expenses, Settled clearly, above three steps for adding an expense, reconciling to USD and seeing who owes whom" />
+                    </div>
+                    <div>
+                        <h3>Pínówó</h3>
+                        <p class="project-tagline">C# · ASP.NET Core · SignalR</p>
+                        <p class="project-summary">Split expenses in Bitcoin and USDT, settled clearly.</p>
+                        <dl class="case">
+                            <div>
+                                <dt>Problem</dt>
+                                <dd>When a group pays in a mix of Bitcoin and USDT, it's hard to see who owes whom, and the
+                                    answer shifts every time the market moves.</dd>
+                            </div>
+                            <div>
+                                <dt>My role</dt>
+                                <dd>UI/UX and fullstack. Every expense is snapshotted at the live rate and reconciled to a
+                                    common USD reference, so balances stay fair across currencies.</dd>
+                            </div>
+                            <div>
+                                <dt>Result</dt>
+                                <dd>A working balance engine with a tested money-split core, a REST API, and live balance
+                                    updates over SignalR.</dd>
+                            </div>
+                        </dl>
+                        <div class="project-links">
+                            <a href="https://github.com/Fowobaje-David/PINOWO" target="_blank" rel="noopener" class="text-link" aria-label="View the Pínówó code on GitHub">View the code<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="project-grid">
+                    <article class="project">
+                        <div class="shot">
+                            <img src="images/adminpanel.webp" width="960" height="600" loading="lazy"
+                                alt="AdminPanel API documentation: the headline Role-based access control, as a simple REST API, with the base URL and network details" />
+                        </div>
+                        <h3>AdminPanel</h3>
+                        <p class="project-tagline">Solidity · Node · React</p>
+                        <p class="project-summary">Role-based access control as a REST API. A smart contract decides who is an
+                            Owner, Moderator or Regular User, and any app can read roles or run admin actions over plain
+                            HTTP.</p>
+                        <div class="project-links">
+                            <a href="https://role-based-access-control-otuj.onrender.com" target="_blank" rel="noopener" class="text-link" aria-label="Open the AdminPanel live API">Live API<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                            <a href="https://github.com/Fowobaje-David/ROLE-BASED-ACCESS-CONTROL" target="_blank" rel="noopener" class="text-link" aria-label="View the AdminPanel code on GitHub">View the code<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                        </div>
+                        <p class="link-note">The live API sleeps when idle. Allow about 30 seconds for it to wake.</p>
+                    </article>
+
+                    <article class="project">
+                        <div class="shot">
+                            <img src="images/bitvault.webp" width="960" height="600" loading="lazy"
+                                alt="BitVault search screen: a single search box asking what's running low on stock, with buttons for categories and full inventory" />
+                        </div>
+                        <h3>BitVault</h3>
+                        <p class="project-tagline">Product Design · Next.js · Search</p>
+                        <p class="project-summary">Inventory management for Bitnob. Ask a plain-English question about your
+                            stock and get an answer, or browse the full catalogue. Search, categories, and live stock levels
+                            in one surface.</p>
+                        <div class="project-links">
+                            <a href="https://bitnob-inventory.vercel.app" target="_blank" rel="noopener" class="text-link" aria-label="Open the BitVault live demo">Live demo<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <article class="project gallery-block" id="naza">
+                    <div>
+                    <h3>Naza Agape Foundation</h3>
+                    <p class="project-tagline">Graphics · brand design</p>
+                    <p class="project-summary">I'm Graphics Head at the foundation. Select a piece to see it full size.</p>
+                    </div>
+                    <!-- To add a piece: copy a <figure>, then change the two file names, alt text and caption -->
+                    <div class="gallery">
+                        <figure>
+                            <a href="images/naza-exco-flyer.webp" target="_blank" rel="noopener">
+                                <img src="images/naza-exco-flyer-thumb.webp" width="560" height="700" loading="lazy"
+                                    alt="Meet the Exco flyer for Naza Agape Foundation: a black and white portrait with crayon drawings on lined paper, the name FOWOBS in large blue letters and the title Graphics Head" />
+                            </a>
+                            <figcaption>Meet the Exco flyer, CU Chapter 2026/2027</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <article class="feature feature-last" id="tarasque">
+                    <div>
+                        <ul class="shot layers" aria-label="How Tarasque's code is layered">
+                            <li><code>ui</code><span>presentation only</span></li>
+                            <li><code>services</code><span>quote → sign → broadcast</span></li>
+                            <li class="core"><code>domain</code><span>the money rules, no I/O</span></li>
+                            <li><code>crypto</code><span>key material</span></li>
+                            <li><code>chain</code><span>untrusted network</span></li>
+                        </ul>
+                        <p class="shot-note">How the code is layered.</p>
+                    </div>
+                    <div>
+                        <h3>Tarasque</h3>
+                        <p class="project-tagline">Android app · 290 tests · live security challenge</p>
+                        <p class="project-summary">Self-custody Bitcoin wallet, built with React Native and TypeScript.</p>
+                        <dl class="case">
+                            <div>
+                                <dt>Problem</dt>
+                                <dd>In a self-custody wallet there is no server to fall back on. Creating keys, building
+                                    transactions and signing them all have to be safe on the phone itself.</dd>
+                            </div>
+                            <div>
+                                <dt>My role</dt>
+                                <dd>A layered architecture that keeps the rules governing money in one place, testable on
+                                    their own.</dd>
+                            </div>
+                            <div>
+                                <dt>Result</dt>
+                                <dd>Published with its full source and real mainnet funds, so anyone can try to take them.</dd>
+                            </div>
+                        </dl>
+                        <div class="project-links">
+                            <a href="https://github.com/Fowobaje-David/Tarasque" target="_blank" rel="noopener" class="text-link" aria-label="View the Tarasque code on GitHub">View the code<svg class="icon" aria-hidden="true"><use href="#i-out" /></svg></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="about-title">About</h2>
                 </div>
                 <div class="about-grid">
-                    <div class="about-left">
-                        <figure class="about-portrait">
-                            <img src="images/PERSONAL-PICTURE.jpg" alt="Fowobaje David" loading="lazy" />
-                        </figure>
-                        <div class="about-text">
-                        <p>I'm a design engineer. I sit in the gap between design and engineering, where most products
-                            quietly fall apart. I do the UI/UX, then write the code that ships it, so nothing gets lost
-                            in the handoff.</p>
-                        <p>Day to day that means interfaces, design systems, and the services behind them. I write
-                            mostly <strong>C#</strong> on the backend, and I care about clean architecture, honest
-                            typography, and products that hold up in the real world, not just in the mockup.</p>
-                        <p>Right now I'm building payment infrastructure at <a href="https://coralpay.com"
-                                target="_blank" rel="noopener">CoralPay</a> and working on bitcoin-native products at
-                            <a href="https://bitnob.com" target="_blank" rel="noopener">Bitnob</a>.</p>
+                    <img class="about-portrait" src="images/david.webp" width="560" height="700" loading="lazy"
+                        alt="Portrait of Fowobaje David" />
+                    <div>
+                        <div class="about-text prose">
+                            <p>I'm a design engineer. I sit in the gap between design and engineering, where most products
+                                quietly fall apart. I do the UI/UX, then write the code that ships it, so nothing gets lost
+                                in the handoff.</p>
+                            <p>Day to day that means interfaces, design systems, and the services behind them. I write
+                                mostly <strong>C#</strong> on the backend, and I care about clean architecture, honest
+                                typography, and products that hold up in the real world, not just in the mockup.</p>
+                            <p>Right now I'm building payment infrastructure at <a href="https://coralpay.com"
+                                    target="_blank" rel="noopener">CoralPay</a> and working on bitcoin-native products at
+                                <a href="https://bitnob.com" target="_blank" rel="noopener">Bitnob</a>.</p>
                         </div>
-                    </div>
 
-                    <div class="about-tech">
-                        <h3>Tech Stack</h3>
-                        <div class="tech-grid">
-                            <div class="tech-category">
-                                <h4>Languages</h4>
-                                <div class="tags">
-                                    <span>C#</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Python</span>
+                        <div class="stack">
+                            <h3>Tech Stack</h3>
+                            <dl>
+                                <div>
+                                    <dt>Languages</dt>
+                                    <dd>C#, TypeScript, JavaScript, SQL, Python</dd>
                                 </div>
-                            </div>
-                            <div class="tech-category">
-                                <h4>Backend</h4>
-                                <div class="tags">
-                                    <span>.NET</span><span>ASP.NET Core</span><span>Entity
-                                        Framework</span><span>PostgreSQL</span><span>SQL Server</span><span>Redis</span>
+                                <div>
+                                    <dt>Backend</dt>
+                                    <dd>.NET, ASP.NET Core, Entity Framework, PostgreSQL, SQL Server, Redis</dd>
                                 </div>
-                            </div>
-                            <div class="tech-category">
-                                <h4>Frontend</h4>
-                                <div class="tags">
-                                    <span>React</span><span>Next.js</span><span>Tailwind</span><span>Blazor</span>
+                                <div>
+                                    <dt>Frontend</dt>
+                                    <dd>React, Next.js, Tailwind, Blazor</dd>
                                 </div>
-                            </div>
-                            <div class="tech-category">
-                                <h4>Design</h4>
-                                <div class="tags">
-                                    <span>Figma</span><span>Framer</span><span>Design Systems</span><span>Prototyping</span>
+                                <div>
+                                    <dt>Design</dt>
+                                    <dd>Figma, Framer, Design Systems, Prototyping</dd>
                                 </div>
-                            </div>
-                            <div class="tech-category">
-                                <h4>Tools</h4>
-                                <div class="tags">
-                                    <span>Docker</span><span>Git</span><span>Azure</span><span>GitHub Actions</span>
+                                <div>
+                                    <dt>Tools</dt>
+                                    <dd>Docker, Git, Azure, GitHub Actions</dd>
                                 </div>
-                            </div>
+                            </dl>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="container scroll-fade">
-                <div class="section-header flex-header">
-                    <h2 class="section-title">Selected Works</h2>
-                    <span class="section-count">06</span>
-                </div>
-
-                <div class="projects-grid">
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="BitVault inventory management dashboard" loading="lazy"
-                                src="images/BitVault.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>BitVault</h3>
-                            <p>Inventory management for Bitnob. Ask a plain-English question about your stock and get
-                                an answer, or browse the full catalogue. Search, categories, and live stock levels in
-                                one surface.</p>
-                            <div class="project-meta">
-                                <span>Product Design</span><span>Next.js</span><span>Search</span>
-                            </div>
-                            <a href="https://bitnob-inventory.vercel.app" target="_blank" rel="noopener"
-                                class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="LegendPay bill payments and wallet dashboard" loading="lazy"
-                                src="images/LEGEND-PAY.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>LegendPay</h3>
-                            <p>All your bills, one wallet. Automated utility payments, subscription management, and
-                                rewards for Nigerian lifestyle expenses, with a dashboard covering wallet balance,
-                                upcoming bills, renewals, and a spending breakdown.</p>
-                            <div class="project-meta">
-                                <span>Fintech</span><span>Product Design</span><span>Dashboard</span>
-                            </div>
-                            <!-- TODO: add the live URL for LegendPay -->
-                            <a href="#" class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="Pínówó crypto expense splitting" loading="lazy" src="images/PINOWO.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>Pínówó</h3>
-                            <p>Split expenses in Bitcoin and USDT, settled clearly. Every expense is snapshotted at the
-                                live rate and reconciled to a common USD reference, so balances stay fair across
-                                currencies. No math, no spreadsheets.</p>
-                            <div class="project-meta">
-                                <span>UI/UX</span><span>Fullstack</span><span>Bitcoin</span>
-                            </div>
-                            <!-- TODO: add the live URL for Pínówó -->
-                            <a href="#" class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="GENALTÉ Nigerian streetwear storefront" loading="lazy" src="images/GENALTE.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>GENALTÉ</h3>
-                            <p>Futuristic Nigerian streetwear, built to feel as loud as the clothes. A full commerce
-                                front-end covering collections, cart, and search, with a deliberately high-contrast art
-                                direction.</p>
-                            <div class="project-meta">
-                                <span>Art Direction</span><span>E-commerce</span><span>Frontend</span>
-                            </div>
-                            <!-- TODO: add the live URL for GENALTÉ -->
-                            <a href="#" class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="Nerdiness fintech and academy platform" loading="lazy"
-                                src="images/NERDINESS.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>Nerdiness</h3>
-                            <p>A corporate platform for a technology and financial services firm, covering academy,
-                                financials, projects, and account management under one identity system.</p>
-                            <div class="project-meta">
-                                <span>Design System</span><span>Web Platform</span>
-                            </div>
-                            <!-- TODO: add the live URL for Nerdiness -->
-                            <a href="#" class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="project-item popup-hover">
-                        <div class="project-image-wrap">
-                            <img alt="Pure Bloom organic skincare storefront" loading="lazy"
-                                src="images/PUREBLOOM.png" />
-                        </div>
-                        <div class="project-content">
-                            <h3>Pure Bloom</h3>
-                            <p>An organic, cruelty-free skincare storefront. Soft editorial layout, warm palette, and a
-                                product browse flow that stays out of the way of the photography.</p>
-                            <div class="project-meta">
-                                <span>UI/UX</span><span>E-commerce</span><span>Branding</span>
-                            </div>
-                            <!-- TODO: add the live URL for Pure Bloom -->
-                            <a href="#" class="project-link">
-                                <i data-lucide="external-link"></i><span>Live Demo</span><i data-lucide="arrow-up-right"
-                                    class="icon-arrow"></i>
-                            </a>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
 
         <!-- Testimonials -->
-        <section class="section testimonials-section">
-            <div class="container scroll-fade">
-                <div class="testimonials-layout">
-                    <div class="testimonials-header">
-                        <div class="sticky-header">
-                            <h2 class="section-title">What People <br /> Say</h2>
-                            <div class="divider"></div>
-                            <p>Kind words from engineers, managers, and teammates I've worked with.</p>
-                        </div>
-                    </div>
-
-                    <div class="testimonials-grid">
-                        <div class="testimonials-col">
-                            <div class="testimonial-item">
-                                <span class="quote-mark">“</span>
-                                <p class="quote-text">David is a brilliant engineer. He's a very nice person to work with.</p>
-                                <div class="quote-author">
-                                    <div class="quote-line"></div>
-                                    <div>
-                                        <p class="author-name">Ileola Feyisetan</p>
-                                        <p class="author-role">Product &amp; Project Manager · Gamma</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="testimonial-item">
-                                <span class="quote-mark">“</span>
-                                <p class="quote-text">I have reviewed a lot of frontend code and David's is some of the
-                                    cleanest I have seen. You spend less time in
-                                    review with him and more time shipping.</p>
-                                <div class="quote-author">
-                                    <div class="quote-line"></div>
-                                    <div>
-                                        <p class="author-name">Tunji Ajanaku</p>
-                                        <p class="author-role">Senior Frontend Engineer · CoralPay</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="testimonial-item">
-                                <span class="quote-mark">“</span>
-                                <p class="quote-text">Beyond the work, David is genuinely easy to have around. He's a great guy , he helps when there is a probelm even out of office hours.</p>
-                                <div class="quote-author">
-                                    <div class="quote-line"></div>
-                                    <div>
-                                        <p class="author-name">Timi Awesu</p>
-                                        <p class="author-role">Head of People &amp; Culture · Bitnob</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="testimonials-col offset-col">
-                            <div class="testimonial-item">
-                                <span class="quote-mark">“</span>
-                                <p class="quote-text">David is very passionate about this work, almost to a fault. He
-                                    will redo a component three times because the spacing felt off, then explain to you
-                                    exactly why the third one is better.He also has this crazy passion to be successful .I'm a proud elder brother.</p>
-                                <div class="quote-author">
-                                    <div class="quote-line"></div>
-                                    <div>
-                                        <p class="author-name">Fowobaje Henry</p>
-                                        <p class="author-role">Software Engineer · ServiceNow</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="testimonial-item">
-                                <span class="quote-mark">“</span>
-                                <p class="quote-text"> One of the best interns i've ever worked with.
-                                    David writes C# the way you want a teammate to write it. Its also rare to find someone who has great design sense and skill as wel as coding and problem solving skills.</p>
-                                <div class="quote-author">
-                                    <div class="quote-line"></div>
-                                    <div>
-                                        <p class="author-name">Egoagu Chuks</p>
-                                        <p class="author-role">Software Engineer · CoralPay</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+        <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title" id="testimonials-title">What People Say</h2>
+                </div>
+                <div class="quotes">
+                    <figure class="quote">
+                        <blockquote>
+                            <p>“I have reviewed a lot of frontend code and David's is some of the cleanest I have seen. You
+                                spend less time in review with him and more time shipping.”</p>
+                        </blockquote>
+                        <figcaption><strong>Tunji Ajanaku</strong>Senior Frontend Engineer · CoralPay</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>“One of the best interns I've ever worked with. David writes C# the way you want a teammate to
+                                write it. It's also rare to find someone who has great design sense and skill as well as
+                                coding and problem solving skills.”</p>
+                        </blockquote>
+                        <figcaption><strong>Egoagu Chuks</strong>Software Engineer · CoralPay</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>“Beyond the work, David is genuinely easy to have around. He's a great guy, he helps when there
+                                is a problem even out of office hours.”</p>
+                        </blockquote>
+                        <figcaption><strong>Timi Awesu</strong>Head of People &amp; Culture · Bitnob</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>“David is a brilliant engineer. He's a very nice person to work with.”</p>
+                        </blockquote>
+                        <figcaption><strong>Ileola Feyisetan</strong>Product &amp; Project Manager · Gamma</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>“David is very passionate about this work, almost to a fault. He will redo a component three
+                                times because the spacing felt off, then explain to you exactly why the third one is better.
+                                He also has this crazy passion to be successful. I'm a proud elder brother.”</p>
+                        </blockquote>
+                        <figcaption><strong>Fowobaje Henry</strong>Software Engineer · ServiceNow</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
-
-        <!-- Footer -->
-        <footer id="contact" class="section footer-section">
-            <div class="container scroll-fade">
-                <div class="footer-top">
-                    <h2 class="section-title mb-6">Let's work together</h2>
-                    <p class="contact-desc">Have a project in mind or just want to chat? I'm always open to discussing
-                        new opportunities.</p>
-                    <a href="mailto:fowobajedavid6@gmail.com" class="email-link">
-                        <span>fowobajedavid6@gmail.com</span>
-                        <i data-lucide="arrow-up-right" class="icon-arrow-contact"></i>
-                    </a>
-                </div>
-                <div class="footer-bottom scroll-fade">
-                    <div class="footer-left">
-                        <p class="copyright">© 2026 Fowobaje David. All rights reserved.</p>
-                        <button class="cmd-button" data-ifa-open>
-                            <kbd>⌘K</kbd>
-                            <span>Ask IFÁ</span>
-                        </button>
-                    </div>
-                    <div class="footer-right">
-                        <a href="https://github.com/Fowobaje-David" target="_blank" rel="noopener"
-                            aria-label="Github"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor"
-                                aria-hidden="true">
-                                <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.96 0-1.32.47-2.39 1.24-3.23-.13-.3-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.23 0 4.63-2.8 5.65-5.48 5.95.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5z" />
-                            </svg></a>
-                        <a href="https://www.linkedin.com/in/fowobaje-david/" target="_blank" rel="noopener"
-                            aria-label="LinkedIn"><svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor"
-                                aria-hidden="true">
-                                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-                            </svg></a>
-                        <a href="mailto:fowobajedavid6@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
-                    </div>
-                </div>
-            </div>
-        </footer>
     </main>
 
-    <!-- ===== IFÁ · glass command palette ===== -->
+    <!-- Contact -->
+    <footer id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Let's work together</h2>
+            <p class="contact-desc">Have a project in mind or just want to chat? I'm always open to discussing new
+                opportunities.</p>
+            <div class="contact-actions">
+                <a href="mailto:fowobajedavid6@gmail.com" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>fowobajedavid6@gmail.com</a>
+                <a href="https://www.linkedin.com/in/fowobaje-david/" target="_blank" rel="noopener" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn</a>
+                <a href="https://github.com/Fowobaje-David" target="_blank" rel="noopener" class="text-link"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>GitHub</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fowobaje David. All rights reserved.</p>
+                <button type="button" class="btn btn-small" data-ifa-open aria-haspopup="dialog">Ask IFÁ <kbd>⌘K</kbd></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- IFÁ, the portfolio assistant -->
     <div class="ifa-overlay" id="ifa-overlay" hidden>
         <div class="ifa-panel" role="dialog" aria-modal="true" aria-labelledby="ifa-title">
-            <header class="ifa-head">
-                <div class="ifa-avatar" aria-hidden="true"><span></span></div>
+            <div class="ifa-head">
+                <div class="ifa-avatar" aria-hidden="true"></div>
                 <div class="ifa-identity">
                     <p class="ifa-name" id="ifa-title">IFÁ</p>
-                    <p class="ifa-status"><i class="ifa-dot"></i>Ask me anything about David</p>
+                    <p class="ifa-status">Ask me anything about David</p>
                 </div>
-                <button class="ifa-close" data-ifa-close aria-label="Close">
-                    <i data-lucide="x"></i>
-                </button>
-            </header>
+                <button type="button" class="ifa-close" data-ifa-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></button>
+            </div>
 
-            <div class="ifa-thread" id="ifa-thread" role="log" aria-live="polite"></div>
+            <div class="ifa-thread" id="ifa-thread" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
 
             <div class="ifa-chips" id="ifa-chips"></div>
 
             <form class="ifa-input-row" id="ifa-form" autocomplete="off">
-                <i data-lucide="sparkles" class="ifa-input-icon"></i>
                 <input type="text" id="ifa-input" placeholder="What does David work on?" aria-label="Ask IFÁ a question"
                     maxlength="300" />
-                <button type="submit" class="ifa-send" aria-label="Send">
-                    <i data-lucide="arrow-up"></i>
-                </button>
+                <button type="submit" class="ifa-send" aria-label="Send"><svg class="icon" aria-hidden="true"><use href="#i-up" /></svg></button>
             </form>
 
-            <footer class="ifa-foot">
-                <span><kbd>↵</kbd> send</span>
-                <span><kbd>esc</kbd> close</span>
-                <span class="ifa-foot-note">IFÁ answers from David's notes</span>
-            </footer>
+            <p class="ifa-foot">IFÁ answers from David's notes</p>
         </div>
     </div>
 
     <script src="js/ifa.js"></script>
     <script src="js/script.js"></script>
-    <script>
-        lucide.createIcons();
-    </script>
 </body>
 
 </html>

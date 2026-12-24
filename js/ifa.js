@@ -7,7 +7,7 @@
      id  : unique name
      k   : keywords/phrases that should route a question here.
            Multi-word entries are treated as phrases and score higher.
-     a   : the answer (HTML string, or a function returning one)
+     a   : the answer (HTML string)
    The matcher normalises the question, expands synonyms, light-stems
    each token, then scores every entry. Highest scorer above the
    thresholds wins.
@@ -123,12 +123,12 @@
                 'made', 'selected works', 'what has he built'],
             a: `<p>Six selected pieces are on this page:</p>
                 <ul>
-                    <li><strong>BitVault</strong>: inventory management for Bitnob, with plain-English stock search</li>
-                    <li><strong>LegendPay</strong>: bills, subscriptions and rewards in one wallet</li>
+                    <li><strong>Moradious Academy</strong>: online tutoring platform for a real client</li>
                     <li><strong>Pínówó</strong>: split expenses in Bitcoin and USDT, reconciled to USD</li>
-                    <li><strong>GENALTÉ</strong>: futuristic Nigerian streetwear commerce</li>
-                    <li><strong>Nerdiness</strong>: platform for a tech &amp; financial services firm</li>
-                    <li><strong>Pure Bloom</strong>: organic skincare storefront</li>
+                    <li><strong>AdminPanel</strong>: role-based access control as a REST API</li>
+                    <li><strong>BitVault</strong>: inventory management for Bitnob, with plain-English stock search</li>
+                    <li><strong>Naza Agape Foundation</strong>: graphics and brand design</li>
+                    <li><strong>Tarasque</strong>: self-custody Bitcoin wallet, live as a security challenge</li>
                 </ul>
                 <p>Ask me about any one by name. More on <a href="${PROFILE.github}" target="_blank" rel="noopener">GitHub</a>.</p>`
         },
@@ -140,38 +140,41 @@
                 <p>Dark, dense, built for people who live in it all day. <a href="https://bitnob-inventory.vercel.app" target="_blank" rel="noopener">See it live →</a></p>`
         },
         {
-            id: 'legendpay',
-            k: ['legendpay', 'legend pay', 'bills', 'bill payment', 'utility', 'utilities',
-                'subscriptions', 'wallet', 'rewards', 'airtime'],
-            a: `<p><strong>LegendPay</strong> puts every recurring bill behind one wallet. "All your bills, one wallet, zero stress."</p>
-                <p>It automates utility payments, manages subscriptions, and pays out rewards on spend, aimed at Nigerian lifestyle expenses. The dashboard covers wallet balance, upcoming bills, renewals, and a spending breakdown by category.</p>
-                <p>Fintech product design plus the front-end build. It's the kind of dense, data-heavy UI that only works if the hierarchy is right.</p>`
+            id: 'tarasque',
+            k: ['tarasque', 'wallet', 'self custody', 'self-custody', 'bitcoin wallet', 'react native',
+                'android', 'mobile app', 'security', 'security challenge'],
+            a: `<p><strong>Tarasque</strong> is a self-custody Bitcoin wallet for Android, built with React Native and TypeScript.</p>
+                <p>It has a layered architecture, 290 tests, and it's published as a live security challenge: the full source is public, the wallet holds real funds, and anyone can try to take them.</p>
+                <p><a href="${PROFILE.github}/Tarasque" target="_blank" rel="noopener">Read the code →</a></p>`
+        },
+        {
+            id: 'moradious',
+            k: ['moradious', 'moradious academy', 'academy', 'tutoring', 'tutor', 'teach', 'teaching',
+                'client', 'clients', 'client work'],
+            a: `<p><strong>Moradious Academy</strong> is an online tutoring platform David designed and built for a real client, in React and TypeScript.</p>
+                <p>He's also the UI/UX tutor listed on it. <a href="https://www.moradiousedu.com.ng" target="_blank" rel="noopener">See it live →</a></p>`
         },
         {
             id: 'pinowo',
             k: ['pinowo', 'pínówó', 'split expenses', 'expense', 'expenses', 'crypto', 'bitcoin', 'btc', 'usdt', 'stablecoin', 'settle', 'splitting'],
             a: `<p><strong>Pínówó</strong> solves a real annoyance: splitting group expenses when everyone paid in a different currency.</p>
                 <p>Log an expense in BTC or USDT and it's snapshotted at the live rate, then reconciled to a common USD reference. Balances update in real time; one tap marks a debt settled.</p>
-                <p>No math, no spreadsheets, which was the whole design brief.</p>`
+                <p>It's C# and ASP.NET Core, with a REST API and live updates over SignalR. <a href="${PROFILE.github}/PINOWO" target="_blank" rel="noopener">Read the code →</a></p>`
         },
         {
-            id: 'genalte',
-            k: ['genalte', 'genalté', 'streetwear', 'fashion', 'clothing', 'ecommerce', 'e-commerce', 'store', 'shop', 'commerce'],
-            a: `<p><strong>GENALTÉ</strong> is futuristic Nigerian streetwear. "Unapologetically bold" is literally the tagline.</p>
-                <p>The design had to be as loud as the clothes: heavy type, red-to-white gradients on black, high contrast throughout. Full commerce front-end with collections, search, and cart.</p>
-                <p>A good example of range. This and <strong>Pure Bloom</strong> are the same engineer, opposite ends of the spectrum.</p>`
+            id: 'adminpanel',
+            k: ['adminpanel', 'admin panel', 'role based', 'role-based', 'role based access control',
+                'access control', 'rbac', 'permissions', 'solidity', 'smart contract', 'ethereum', 'blockchain'],
+            a: `<p><strong>AdminPanel</strong> is role-based access control as a REST API, built with Solidity, Node and React.</p>
+                <p>A smart contract decides who is an Owner, Moderator or Regular User, and any app can read roles or run admin actions over plain HTTP.</p>
+                <p><a href="https://role-based-access-control-otuj.onrender.com" target="_blank" rel="noopener">Live API →</a> (give it about 30 seconds to wake) or <a href="${PROFILE.github}/ROLE-BASED-ACCESS-CONTROL" target="_blank" rel="noopener">read the code →</a></p>`
         },
         {
-            id: 'nerdiness',
-            k: ['nerdiness', 'academy', 'financial services', 'corporate', 'platform'],
-            a: `<p><strong>Nerdiness</strong> is a platform for a technology and financial services firm, covering academy, financials, projects, and account management under one identity.</p>
-                <p>The interesting part was the design system: a deep plum brand with a modular grid motif, applied consistently across quite different sections.</p>`
-        },
-        {
-            id: 'purebloom',
-            k: ['pure bloom', 'purebloom', 'skincare', 'organic', 'beauty', 'cosmetics'],
-            a: `<p><strong>Pure Bloom</strong> is an organic, cruelty-free skincare storefront.</p>
-                <p>Soft editorial layout, warm cream palette, generous whitespace. The interface deliberately stays out of the way of the product photography. Branding and UI both.</p>`
+            id: 'naza',
+            k: ['naza', 'naza agape', 'agape', 'foundation', 'graphics', 'graphic design', 'graphics head',
+                'flyer', 'flyers', 'poster', 'posters', 'brand design'],
+            a: `<p>David is <strong>Graphics Head</strong> at <strong>Naza Agape Foundation</strong>, covering graphics and brand design.</p>
+                <p>There's a small gallery under <a href="#work">Selected Works</a>.</p>`
         },
         {
             id: 'experience',
@@ -224,7 +227,7 @@
             id: 'resume',
             k: ['resume', 'cv', 'curriculum', 'download'],
             a: `<p>There's no CV on the site yet. Email <a href="mailto:${PROFILE.email}">${PROFILE.email}</a> and he'll send the current one.</p>
-                <p>In the meantime, the <a href="#projects">Selected Works</a> section and <a href="${PROFILE.linkedin}" target="_blank" rel="noopener">LinkedIn</a> cover most of it.</p>`
+                <p>In the meantime, the <a href="#work">Selected Works</a> section and <a href="${PROFILE.linkedin}" target="_blank" rel="noopener">LinkedIn</a> cover most of it.</p>`
         },
         {
             id: 'location',
@@ -245,8 +248,8 @@
             k: ['testimonial', 'testimonials', 'reviews', 'references', 'people say',
                 'what do people say', 'what people say', 'people say about him',
                 'recommend', 'recommendation', 'feedback', 'reputation', 'colleagues'],
-            a: `<p>There's a <a href="#contact">What People Say</a> section further down, with words from engineers, managers, and teammates he's worked with at CoralPay, Bitnob, ServiceNow and beyond.</p>
-                <p>The themes that keep coming up: he flags problems early, he doesn't need chasing, and his components arrive already thought through. One colleague put it as "no clever tricks that fall over at 2am," which is high praise between engineers.</p>`
+            a: `<p>There's a <a href="#testimonials">What People Say</a> section further down, with words from people at CoralPay, Bitnob, Gamma and ServiceNow.</p>
+                <p>One example, from Tunji Ajanaku at CoralPay: "You spend less time in review with him and more time shipping."</p>`
         },
         {
             id: 'blog',
@@ -261,9 +264,9 @@
         {
             id: 'site',
             k: ['this site', 'this website', 'built this', 'made this', 'how was this made',
-                'who built this', 'glassmorphism', 'this page'],
+                'who built this', 'this page'],
             a: `<p>This site is hand-written HTML, CSS, and vanilla JavaScript. No framework, no build step.</p>
-                <p>The look is glassmorphism over a warm cream base: frosted surfaces, drifting ambient orbs so the glass has something to refract, and a Playfair Display / Inter type pairing.</p>
+                <p>The look is a warm cream base with a gold accent, and a Playfair Display / Inter type pairing.</p>
                 <p>And me? I'm plain JS running in your tab.</p>`
         },
         {
@@ -380,7 +383,7 @@
     });
 
     // Inverse document frequency: a token that only one entry claims (say
-    // "genalte") is far more telling than one half the brain shares ("work").
+    // "tarasque") is far more telling than one half the brain shares ("work").
     const DOC_FREQ = Object.create(null);
     INDEX.forEach(({ tokens }) => {
         tokens.forEach(t => { DOC_FREQ[t] = (DOC_FREQ[t] || 0) + 1; });
@@ -466,7 +469,7 @@
         'Where does he work?',
         "What's his tech stack?",
         'Does he do UI/UX?',
-        'Tell me about Pínówó',
+        'Tell me about Moradious Academy',
         'Why should I hire him?',
         'How do I contact him?'
     ];
@@ -483,7 +486,6 @@
         if (!overlay || !thread || !form || !input) return;
 
         let lastFocused = null;
-        let busy = false;
 
         /* --- rendering --- */
 
@@ -495,15 +497,6 @@
             const node = document.createElement('div');
             node.className = 'ifa-msg ' + who;
             node.innerHTML = html;
-            thread.appendChild(node);
-            scrollToEnd();
-            return node;
-        }
-
-        function showTyping() {
-            const node = document.createElement('div');
-            node.className = 'ifa-typing';
-            node.innerHTML = '<i></i><i></i><i></i>';
             thread.appendChild(node);
             scrollToEnd();
             return node;
@@ -529,26 +522,15 @@
 
         function ask(question) {
             const text = question.trim();
-            if (!text || busy) return;
+            if (!text) return;
 
-            busy = true;
             input.value = '';
             addMessage(escapeHtml(text), 'user');
 
-            const typing = showTyping();
             const match = findAnswer(text);
-            const answer = match ? (typeof match.a === 'function' ? match.a() : match.a) : FALLBACK;
-
-            // A short pause reads as "thinking" rather than a lookup table.
-            const delay = 420 + Math.random() * 380;
-
-            setTimeout(() => {
-                typing.remove();
-                addMessage(answer, 'bot');
-                renderChips();
-                busy = false;
-                if (overlay.classList.contains('open')) input.focus();
-            }, delay);
+            addMessage(match ? match.a : FALLBACK, 'bot');
+            renderChips();
+            input.focus();
         }
 
         function escapeHtml(str) {
@@ -565,24 +547,24 @@
             overlay.hidden = false;
             document.body.classList.add('no-scroll');
 
-            // Force a reflow so the opening transition actually plays.
-            void overlay.offsetWidth;
-            overlay.classList.add('open');
-
             if (!thread.childElementCount) {
                 addMessage(WELCOME, 'bot');
                 renderChips();
             }
-            setTimeout(() => input.focus(), 120);
+            input.focus();
         }
 
         function close() {
             if (overlay.hidden) return;
-            overlay.classList.remove('open');
+            overlay.hidden = true;
             document.body.classList.remove('no-scroll');
-            setTimeout(() => { overlay.hidden = true; }, 280);
             if (lastFocused && lastFocused.focus) lastFocused.focus();
         }
+
+        // Links in answers that point to a section should take you there.
+        thread.addEventListener('click', e => {
+            if (e.target.closest('a[href^="#"]')) close();
+        });
 
         /* --- wiring --- */
 
