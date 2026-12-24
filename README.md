@@ -9,17 +9,19 @@ Hand-written HTML, CSS, and vanilla JavaScript. No framework, no build step, no 
 Open `index.html` in a browser, or serve the folder:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
+
+Then open http://localhost:8000.
 
 ## Structure
 
 ```
 index.html        markup for the whole page
-css/style.css     glassmorphism design system and layout
-js/script.js      preloader, scroll reveals, cursor glow, nav
+css/style.css     colours, type and layout
+js/script.js      highlights the current section in the nav
 js/ifa.js         IFÁ, the portfolio assistant
-images/           project screenshots and portrait
+images/           project screenshots, gallery, portrait, link preview
 ```
 
 ## IFÁ
